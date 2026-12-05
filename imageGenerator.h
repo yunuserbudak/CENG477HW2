@@ -38,6 +38,8 @@ class ImageGenerator{
     bool loadScene(const std::string &fileName);
     bool writePPM(const Camera &camera1);
 
+    Matrix generateTransformMatrix(Transformation t);  
+    Matrix generateModelTransform(Object obj);          
     Matrix generateCamereTransform(Camera camera1);
     Matrix generateOrtTransform(Camera camera1);
     Matrix generatePerTransform(Camera camera1);
