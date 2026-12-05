@@ -25,8 +25,8 @@ Camera::Camera(CameraType type1, Point3D Position1, Point3D gaze1,
 
     horRes = horRes1;
     verRes = verRes1;
-    Image=std::vector<std::vector<Point3D>>(verRes,std::vector<Point3D>(0,horRes));
-    DepthBuffer=std::vector<std::vector<double>>(verRes,std::vector<double>(0,horRes));
+    Image=std::vector<std::vector<Point3D>>(verRes,std::vector<Point3D>(horRes));
+    DepthBuffer=std::vector<std::vector<double>>(verRes,std::vector<double>(horRes,0));
 
 
     gaze.normalize();
@@ -35,12 +35,12 @@ Camera::Camera(CameraType type1, Point3D Position1, Point3D gaze1,
 
 
 
-Matrix generateCameraTransform(Camera camera1){
+Matrix ImageGenerator::generateCameraTransform(Camera camera1){
     
     Point3D u=crossProduct(camera1.gaze,camera1.up);
     u.normalize();
     Point3D v=crossProduct(u,camera1.gaze);
-    v.normalize;
+    v.normalize();
     Point3D w(-camera1.gaze.x, -camera1.gaze.y, -camera1.gaze.z);
 
 
@@ -75,8 +75,6 @@ Matrix generateCameraTransform(Camera camera1){
 
 
     return matrixMultiply(Rotation, Transform);
-    Image=std::vector<std::vector<Point3D>>(verRes,std::vector<Point3D>(horRes));
-    DepthBuffer=std::vector<std::vector<double>>(verRes,std::vector<double>(horRes,0)); // TODO: initial depth value
 }
 
 Matrix ImageGenerator::generateTransformMatrix(Transformation t){
