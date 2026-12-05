@@ -95,18 +95,44 @@ Matrix ImageGenerator::generateTransformMatrix(Transformation t){
         double len = std::sqrt(t.x * t.x + t.y * t.y + t.z * t.z);
         if(len == 0) return M;
         double ux = t.x / len, uy = t.y / len, uz = t.z / len;
+        double vx, vy, vz;
+        double ax = std::fabs(ux), ay = std::fabs(uy), az = std::fabs(uz);
+        if(ax <= ay && ax <= az){
+            vx = 0; vy = -uz; vz = uy;
+        }
+        else if(ay <= ax && ay <= az){
+            vx = -uz; vy = 0; vz = ux;
+        }
+        else{
+            vx = -uy; vy = ux; vz = 0;
+        }
+        double vlen = std::sqrt(vx * vx + vy * vy + vz * vz);
+        vx /= vlen; vy /= vlen; vz /= vlen;
+
+        double wx = uy * vz - uz * vy;
+        double wy = uz * vx - ux * vz;
+        double wz = ux * vy - uy * vx;
+
+        Matrix B(4, 4);
+        B.matrix[0][0] = ux; B.matrix[0][1] = uy; B.matrix[0][2] = uz;
+        B.matrix[1][0] = vx; B.matrix[1][1] = vy; B.matrix[1][2] = vz;
+        B.matrix[2][0] = wx; B.matrix[2][1] = wy; B.matrix[2][2] = wz;
+        B.matrix[3][3] = 1;
+
+        Matrix BInv(4, 4);
+        for(int i = 0; i < 4; i++)
+            for(int j = 0; j < 4; j++)
+                BInv.matrix[i][j] = B.matrix[j][i];
+
         double rad = t.angle * M_PI / 180.0;
-        double c = std::cos(rad), s = std::sin(rad), k = 1 - c;
-        
-        M.matrix[0][0] = c + ux * ux * k;
-        M.matrix[0][1] = ux * uy * k - uz * s;
-        M.matrix[0][2] = ux * uz * k + uy * s;
-        M.matrix[1][0] = uy * ux * k + uz * s;
-        M.matrix[1][1] = c + uy * uy * k;
-        M.matrix[1][2] = uy * uz * k - ux * s;
-        M.matrix[2][0] = uz * ux * k - uy * s;
-        M.matrix[2][1] = uz * uy * k + ux * s;
-        M.matrix[2][2] = c + uz * uz * k;
+        double c = std::cos(rad), s = std::sin(rad);
+        Matrix Rx(4, 4);
+        Rx.matrix[0][0] = 1;
+        Rx.matrix[1][1] = c; Rx.matrix[1][2] = -s;
+        Rx.matrix[2][1] = s; Rx.matrix[2][2] = c;
+        Rx.matrix[3][3] = 1;
+
+        M = matrixMultiply(BInv, matrixMultiply(Rx, B));
     }
 
     return M;
