@@ -1,5 +1,5 @@
-include "object.h"
-
+#include "object.h"
+#include <cmath>
 
 Vertex::Vertex(double x, double y ,double z, double w, double r ,double g, double b){
         Point=Matrix(4,1);
@@ -21,6 +21,33 @@ Point3D::Point3D(const Point3D &other){
     y=other.y;
     z=other.z;
 
+
+
+}
+
+
+double Point3D::magnitude() const {
+        return std::sqrt(x*x + y*y + z*z);
+}
+
+
+void Point3D::normalize() {
+    double mag = magnitude();
+
+        if (mag == 0.0)
+            return;
+
+        x /= mag;
+        y /= mag;
+        z /= mag;
+}
+
+Point3D crossProduct(Point3D vector1, Point3D vector2){
+    return Point3D(
+        vector1.y * vector2.z - vector1.z * vector2.y,
+        vector1.z * vector2.x - vector1.x * vector2.z,
+        vector1.x * vector2.y - vector1.y * vector2.x
+    );
 
 
 }

@@ -28,12 +28,12 @@ class ImageGenerator{
     std::vector<Camera> CameraList;
     std::vector<Object>;
 
-    Matrix generateCamereTransform(Camera camera1);
+    Matrix generateCameraTransform(Camera camera1);
     Matrix generateOrtTransform(Camera camera1);
     Matrix generatePerTransform(Camera camera1);
     Matrix generateViewTransform(Camera camera1);
     bool LiangBarsky(Point3D &P1, Point3D &P2,double xmin, double ymin, double zmin,double xmax, double ymax, double zmax);
-    bool SutherlandHodgeman(Object Obj1,double xmin, double ymin, double zmin,double xmax, double ymax, double zmax);
+    std::vector<Object>SutherlandHodgeman(Object Obj1,double xmin, double ymin, double zmin,double xmax, double ymax, double zmax);
 
 
 

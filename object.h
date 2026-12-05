@@ -11,8 +11,13 @@ class Point3D{
     double x, y, z;
     Point3D(x1,y1,z1);
     Point3D(const Point3D &other);
-
+    double magnitude() const;
+    void normalize();
 }
+
+Point3D crossProduct(Point3D vector1, Point3D vector2);
+
+
 
 class Vertex{
     public:
