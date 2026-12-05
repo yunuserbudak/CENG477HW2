@@ -1,6 +1,7 @@
 #ifndef OBJECT_H
 #define OBJECT_H
 #include <vector>
+#include <array>
 #include "matrix.h"
 #include <stack>
 
@@ -9,10 +10,12 @@
 class Point3D{
     public:
     double x, y, z;
-    Point3D(x1,y1,z1);
+    Point3D();
+    Point3D(double x1, double y1, double z1);
     Point3D(const Point3D &other);
+    Point3D &operator=(const Point3D &other) = default;
 
-}
+};
 
 class Vertex{
     public:
@@ -27,16 +30,26 @@ class Vertex{
 };
 
 
+enum TransformationType{translation, scaling, rotation};
 
+class Transformation{
+    public:
+    TransformationType type;
+    double x, y, z;
+    double angle;
+};
 
 
 
 class Object{
     public:
-    std::vector<Vertex> vertices;
+    std::vector<Vertex> vertices;                 
+    std::vector<std::array<int,3>> triangles;     
+    bool solid;                                   
+    std::vector<Transformation> transformations;  
     std::stack<Matrix> modelTransform;
 
-}
+};
 
 
 
